@@ -19,7 +19,7 @@ RUN timeout 90 node /tmp/probe2.js || true
 
 # IMPORTANT : Render/Docker met en cache les etapes RUN. Incrementer OVL_CACHEBUST
 # a chaque fois que OVL-MD-V2 change, pour forcer un clone frais du bot.
-ARG OVL_CACHEBUST=2026-12-25-invidious4
+ARG OVL_CACHEBUST=2026-12-25-invidious5
 RUN echo "Clone frais OVL-MD-V2 (cache bust: ${OVL_CACHEBUST})" \
     && git clone --depth 1 https://github.com/BLACKDA4/OVL-MD-V2.git /ovl_bot \
     && git -C /ovl_bot log -1 --oneline
