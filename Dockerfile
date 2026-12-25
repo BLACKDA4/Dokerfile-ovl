@@ -15,14 +15,15 @@ RUN curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
 
 # Diagnostic temporaire : vitesse du reseau Render vers l'instance Invidious
 RUN echo "=== Speedtest Invidious (builder Render) ===" \
+    && UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36" \
+    && curl -sS -m 20 -A "$UA" -o /dev/null -w "invidious metadata: code=%{http_code} time=%{time_total}s\n" "https://yt.chocolatemoo53.com/api/v1/videos/1oG3JwpGkio" || true \
     && for itag in 140 139; do \
-         curl -sSL -m 40 -r 0-524287 -o /dev/null -w "invidious itag=${itag}: code=%{http_code} size=%{size_download} time=%{time_total}s speed=%{speed_download}B/s\n" "https://yt.chocolatemoo53.com/latest_version?id=1oG3JwpGkio&itag=${itag}&local=true" || true; \
-       done \
-    && curl -sSL -m 20 -o /dev/null -w "invidious metadata: code=%{http_code} time=%{time_total}s\n" "https://yt.chocolatemoo53.com/api/v1/videos/1oG3JwpGkio" || true
+         curl -sSL -m 40 -A "$UA" -r 0-524287 -o /dev/null -w "invidious itag=${itag}: code=%{http_code} size=%{size_download} time=%{time_total}s speed=%{speed_download}B/s\n" "https://yt.chocolatemoo53.com/latest_version?id=1oG3JwpGkio&itag=${itag}&local=true" || true; \
+       done
 
 # IMPORTANT : Render/Docker met en cache les etapes RUN. Incrementer OVL_CACHEBUST
 # a chaque fois que OVL-MD-V2 change, pour forcer un clone frais du bot.
-ARG OVL_CACHEBUST=2026-12-25-invidious
+ARG OVL_CACHEBUST=2026-12-25-invidious2
 RUN echo "Clone frais OVL-MD-V2 (cache bust: ${OVL_CACHEBUST})" \
     && git clone --depth 1 https://github.com/BLACKDA4/OVL-MD-V2.git /ovl_bot \
     && git -C /ovl_bot log -1 --oneline
