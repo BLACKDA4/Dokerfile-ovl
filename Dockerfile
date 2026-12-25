@@ -4,10 +4,14 @@ RUN apt-get update && apt-get install -y \
     ffmpeg \
     git \
     python3 \
-    python3-pip \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install --no-cache-dir yt-dlp
+# yt-dlp standalone (remplace l'ancienne API YouTube hors service)
+# Binaire officiel + python3 (evite pip3 et l'erreur PEP 668 sur Debian Bookworm)
+RUN curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp" -o /usr/local/bin/yt-dlp \
+    && chmod a+rx /usr/local/bin/yt-dlp \
+    && yt-dlp --version
 
 RUN git clone https://github.com/BLACKDA4/OVL-MD-V2.git /ovl_bot
 
