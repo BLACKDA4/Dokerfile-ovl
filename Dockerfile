@@ -13,7 +13,12 @@ RUN curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
     && chmod a+rx /usr/local/bin/yt-dlp \
     && yt-dlp --version
 
-RUN git clone https://github.com/BLACKDA4/OVL-MD-V2.git /ovl_bot
+# IMPORTANT : Render/Docker met en cache les etapes RUN. Incrementer OVL_CACHEBUST
+# a chaque fois que OVL-MD-V2 change, pour forcer un clone frais du bot.
+ARG OVL_CACHEBUST=2026-12-25-gemini
+RUN echo "Clone frais OVL-MD-V2 (cache bust: ${OVL_CACHEBUST})" \
+    && git clone --depth 1 https://github.com/BLACKDA4/OVL-MD-V2.git /ovl_bot \
+    && git -C /ovl_bot log -1 --oneline
 
 WORKDIR /ovl_bot
 
