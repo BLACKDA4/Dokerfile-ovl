@@ -13,13 +13,13 @@ RUN curl -fsSL "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp
     && chmod a+rx /usr/local/bin/yt-dlp \
     && yt-dlp --version
 
-# Diagnostic temporaire : quelles instances YouTube (Invidious/Piped/Cobalt) sont joignables depuis Render
-COPY probe.js /tmp/probe.js
-RUN timeout 75 node /tmp/probe.js || true
+# Diagnostic temporaire : recherche YouTube HTML + telechargement direct googlevideo depuis Render
+COPY probe2.js /tmp/probe2.js
+RUN timeout 90 node /tmp/probe2.js || true
 
 # IMPORTANT : Render/Docker met en cache les etapes RUN. Incrementer OVL_CACHEBUST
 # a chaque fois que OVL-MD-V2 change, pour forcer un clone frais du bot.
-ARG OVL_CACHEBUST=2026-12-25-invidious3
+ARG OVL_CACHEBUST=2026-12-25-invidious4
 RUN echo "Clone frais OVL-MD-V2 (cache bust: ${OVL_CACHEBUST})" \
     && git clone --depth 1 https://github.com/BLACKDA4/OVL-MD-V2.git /ovl_bot \
     && git -C /ovl_bot log -1 --oneline
